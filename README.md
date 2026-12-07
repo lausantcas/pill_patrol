@@ -1,63 +1,111 @@
-## Project files
+# 💊 Pill Patrol
 
-- public/index.html — original standalone front end, including the embedded FDA medication database. Netlify publishes *only public/*.
-- netlify/functions/medbot.mjs — server-side Gemini call. The function is never served as a public HTML asset.
-- netlify.toml — Netlify publish directory and function configuration.
-- .env.example — names of optional settings ONLY; do not add your actual API key to this folder or a Git repository.
+**More than reminders, get to know your meds.**
 
-## Framework
+!\[Pill Patrol: dose logging, interaction alerts, FDA data and MedBot]
 
-Pill Patrol was built with the help of AI tools. *Claude* (Anthropic), *ChatGPT* (OpenAI) and *Gemini* (Google) were used to generate the code for public/index.html. They were also used to create the example dataset: 17 sample medications built into the app, each with a typical dosing interval, food and alcohol guidance, and a list of known interaction pairs. 
-
-*FDA medication data.* Besides the sample medications, the app includes real drug data from the US Food and Drug Administration. We downloaded files 1 and 2 (of 14) of the openFDA drug label data from the FDA download page: https://open.fda.gov/data/downloads/. From each drug label we kept only what the app uses (generic and brand names, active substances, dosage text and interaction text) and embedded it in public/index.html as additional medications. This adds 4,904 drug entries to the search, 1,291 of them with interaction text, and means the page does not need a connection to the FDA while it runs. Files 3 to 14 are not included, so some drugs are missing.
-
-## One-time publication (recommended: Netlify + GitHub)
-
-1. *Google: visit https://aistudio.google.com/api-keys . Create a **new, dedicated Gemini auth key* for Pill Patrol, not a key used by other apps. Set API restrictions to Gemini only if the key type requires this. Store the key privately.
-2. *GitHub: make a new **private* repository (recommended) and upload the *contents* of this project folder, including .gitignore, netlify.toml, public/ and netlify/functions/. Do *not* upload real .env files or paste your key into source code.
-3. *Netlify: go to https://app.netlify.com/ and choose **Add new project -> Import an existing project*. Connect GitHub, select the repository, let Netlify read netlify.toml and deploy. It publishes public/ and bundles the function automatically.
-4. *Netlify secret: in your project open **Project configuration -> Environment variables -> Add a variable. Name: GEMINI_API_KEY, value: your dedicated Google Gemini key. Mark **Contains secret values* if offered; apply it to production and to Functions scope if your plan allows scope selection. *Never put it in netlify.toml.* Redeploy the site after adding/changing it.
-5. Optional: Set GEMINI_ENABLED to true (default); GEMINI_MODEL to gemini-3.5-flash (default). No values are required for these options.
-6. Test the temporary your-site.netlify.app address: log a sample medicine, open MedBot, ask a general question, and confirm you receive an AI response. The *MedBot privacy* option is OFF by default; enabling it sends name+dose for logged medications with each question.
-7. *Domain: in Netlify **Domain management -> Add a domain you already own, enter pillpatrol.health. Netlify will tell you the exact records. In GoDaddy **My Products -> pillpatrol.health -> DNS* set the apex A/ALIAS and www CNAME as instructed by Netlify, removing only conflicting site/parking records, NOT MX/TXT used for email. Set primary domain and enable/verify HTTPS. You keep the domain at GoDaddy.
+Most medication apps work like alarm clocks: they tell you *when* to take something, but not *what it actually is*. Pill Patrol is a medication and health tracker that helps you understand your medication and how it may affect your health, with typical dosing intervals, food and alcohol guidance, and potential drug interactions. It also includes **MedBot**, an AI assistant powered by the Google Gemini API for general medication questions.
 
 
 
-### Browser data when moving from file:// to https://pillpatrol.health
+**Live site:** [pillpatrol.health](https://pillpatrol.health/)
 
-Browsers keep localStorage separately for each origin. Previous medication logs saved while opening HTML as a local file do *not* automatically appear on your new domain. This package does not add accounts or cloud storage. Preserve the older file/browser data until you have made a backup.
 
-## How to pause, rotate or revoke the key
 
-*Pause AI immediately* (subject to deployment/config propagation): In Netlify's environment variables set GEMINI_ENABLED=false, then redeploy. Or remove GEMINI_API_KEY and redeploy. The MedBot UI remains but displays the limited built-in fallback; the rest of Pill Patrol continues working. Existing in-flight calls may complete.
+**Devpost submission:** [devpost.com/software/drug-me-up](https://devpost.com/software/drug-me-up)
 
-*Rotate: In https://aistudio.google.com/api-keys create a **new dedicated key, update the Netlify GEMINI_API_KEY secret value, redeploy, test the new key, and then revoke/disable the **old* key in Google Cloud Console / Google AI Studio. Google recommends verifying the replacement before deleting the old key.
 
-*Revoke now: In https://console.cloud.google.com/apis/credentials select the Google Cloud project and **disable or delete the affected API key* (or use AI Studio's key management interface). This stops requests using that key even if it remains configured in Netlify. Remove it from Netlify afterwards and redeploy. Revoking the key does not take the website down, only Gemini answers.
 
-*Limit impact: Netlify enforces **8 requests/60 seconds/IP+domain*, but this is not strong authentication and does not guarantee a spending cap. Restrict the key to Gemini, configure Google quotas / budget alerts (alerts are not hard spending limits), monitor usage, and consider CAPTCHA, user authentication or a server-wide quota before a high-traffic public launch.
+**Winner of the MLH Best Domain Name from GoDaddy Registry prize** at the IKU Womxn In STEM Hackathon 2026
+
+
+
+> \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\*\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\*Educational demo, not medical advice.\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\*\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\* Pill Patrol's interval estimates, interaction matching and AI-generated answers must not be used to start, change, delay or prescribe real doses. Always consult a pharmacist or doctor.
+
+
+
+Developed for the **IKU Womxn In STEM Hackathon 2026**.
+
+\---
+
+## Table of contents
+
+* [Features](#features)
+* [Tech stack](#tech-stack)
+* [How it works](#how-it-works)
+* [Project structure](#project-structure)
+* [Data sources](#data-sources)
+* [Known limitations and future work](#known-limitations-and-future-work)
+* [Privacy and clinical safety](#privacy-and-clinical-safety)
+* [Built with AI](#built-with-ai)
+* [Team](#team)
+
+\---
+
+## Features
+
+* Medication log: record the medicines you take, with doses, and see at a glance when the next dose is coming up or due soon.
+* Automated reminders: get prompted when a dose is due.
+* Editable medical history: review and correct your medication history.
+* Health visualisations and weekly reports: charts and a consolidated weekly report to track medication usage and wellbeing trends.
+* Medication search: look up 17 curated sample medications plus 4,904 drug entries processed from openFDA label data (1,291 with interaction text), with brand-name recognition and synonym support.
+* Dosing and lifestyle guidance: typical dosing interval and food/alcohol notes for the sample medications.
+* Interaction awareness: known interaction pairs and interaction text matching to flag potential drug interactions.
+* MedBot: a Gemini-powered conversational assistant with prompt-engineered safety guardrails. If AI is unavailable or disabled, MedBot falls back to rule-based responses from limited built-in notes and the rest of the app keeps working.
+* Privacy by default: your log stays in your browser (`localStorage`). MedBot sends only your question and short chat history unless you opt in to sharing logged medicines.
+
+## Tech stack
+
+* Front end: HTML, CSS and JavaScript (single-page app in `public/index.html`)
+* AI: Google Gemini API, called server-side
+* Backend: Netlify serverless function (`netlify/functions/medbot.mjs`) with request-rate limiting
+* Data: openFDA drug label data, processed into a searchable in-page database
+* Hosting: Netlify with a custom HTTPS domain ([pillpatrol.health](https://pillpatrol.health/))
+
+## How it works
+
+Pill Patrol is a standalone front end (`public/index.html`) with the medication data embedded in the page, so it doesn't need a live connection to the FDA while running. MedBot requests go through a Netlify serverless function (`/api/medbot`) that calls Gemini server-side, so the API key never reaches the browser.
+
+## Project structure
+
+|Path|Description|
+|-|-|
+|`public/index.html`|Original standalone front end, including the embedded FDA medication database. Netlify publishes **only** `public/`.|
+|`netlify/functions/medbot.mjs`|Server-side Gemini call. Never served as a public asset.|
+|`netlify.toml`|Netlify publish directory and function configuration.|
+|`.env.example`|Names of optional settings **only**. Never put your real API key here or in Git.|
+
+## Data sources
+
+* Sample dataset: 17 sample medications, each with a typical dosing interval, food and alcohol guidance, and known interaction pairs. Generated with AI assistance (see [Built with AI](#built-with-ai)).
+* FDA data: files 1 and 2 (of 14) of the [openFDA drug label data](https://open.fda.gov/data/downloads/). From each label we kept only what the app uses: generic and brand names, active substances, dosage text and interaction text. This data is embedded in `public/index.html`.
+
+> Files 3 to 14 are not included, so \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\*\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\*some drugs are missing\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\*\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\* from search.
+
+## Known limitations and future work
+
+* Incomplete drug coverage: because of storage space and time during the hackathon, only files 1 and 2 of the 14 openFDA label files were processed, so some medications are missing from search and interaction detection. Including the remaining files is planned for future updates.
+* No accounts or cloud sync: data lives in your browser's `localStorage` only.
+* Rate limiting is not a spending cap: see [Managing the API key](#managing-the-api-key) for steps to take before a high-traffic launch.
 
 ## Privacy and clinical safety
 
-- A user’s medication log remains in that user's browser. By default MedBot sends Google the *question only* plus short chat history, not the full medication log. Opting into *MedBot privacy -> Share logged medication names and doses* sends up to 25 names and doses with each question.
-- Chat prompts can themselves include personal or sensitive medical information. Do not enter personally identifiable details; provide appropriate notice/privacy policy and consent before public use. Consult the Google Gemini API data use terms for your billing tier.
-- Pill Patrol is an educational demo. Its built-in interval estimates, interaction text matching and generated advice must not be relied on to change, delay, or prescribe real doses.
-- The key stays out of users' browsers, HTML files and browser requests. It still exists in Netlify's private secret store and Google systems, so no service can claim absolute security.
+* Your medication log stays in your browser.
+* By default MedBot sends Google only the question plus short chat history, not your medication log. If you opt in to MedBot privacy → Share logged medication names and doses, up to 25 names and doses are sent with each question. This option is off by default.
+* Chat prompts can contain sensitive medical information. **Don't enter personally identifiable details.** Provide an appropriate notice, privacy policy and consent flow before any public launch, and review the [Gemini API data use terms](https://ai.google.dev/gemini-api/docs/api-key) for your billing tier.
+* The API key stays out of users' browsers, HTML files and browser requests. It still lives in Netlify's secret store and Google's systems, so no setup can claim absolute security.
+* Pill Patrol is an educational demo and is not a substitute for professional medical advice.
 
-## Simple deployment check
+## Built with AI
 
-The /api/medbot Netlify function *will not run when opening public/index.html as a local file:// page*. It requires deployment to Netlify with the environment secret set. Any fallback answer shown locally is from the original built-in MedBot notes, not Gemini.
+Pill Patrol was built with the help of AI tools. Claude (Anthropic), ChatGPT (OpenAI) and Gemini (Google) were used to generate the code for `public/index.html` and to create the 17-medication sample dataset.
 
-## References
+## Team
 
-- Netlify functions: https://docs.netlify.com/build/functions/overview/
-- Netlify secret variables: https://docs.netlify.com/build/environment-variables/secrets-controller/
-- Netlify function rate-limiting: https://docs.netlify.com/manage/security/secure-access-to-sites/rate-limiting/
-- Gemini API key security and rotation: https://ai.google.dev/gemini-api/docs/api-key
+Developed for the **IKU Womxn In STEM Hackathon 2026** ([Devpost submission](https://devpost.com/software/drug-me-up)) by:
 
+* Charlie McGown
+* Isobel Clothier
+* Laura Santos Casas
+* Roberta De Filippis
 
-## More Information
-
-This project was developed for the IKU Womxn In STEM Hackathon 2026.
-
-Collaborators: Charlie McGown, Isobel Clothier, Laura Santos Casas, Roberta De Filippis.
