@@ -2,8 +2,6 @@
 
 **More than reminders, get to know your meds.**
 
-!\[Pill Patrol: dose logging, interaction alerts, FDA data and MedBot]
-
 Most medication apps work like alarm clocks: they tell you *when* to take something, but not *what it actually is*. Pill Patrol is a medication and health tracker that helps you understand your medication and how it may affect your health, with typical dosing intervals, food and alcohol guidance, and potential drug interactions. It also includes **MedBot**, an AI assistant powered by the Google Gemini API for general medication questions.
 
 
