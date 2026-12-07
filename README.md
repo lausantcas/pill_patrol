@@ -33,6 +33,7 @@ Developed for the **IKU Womxn In STEM Hackathon 2026**.
 * [How it works](#how-it-works)
 * [Project structure](#project-structure)
 * [Data sources](#data-sources)
+* [Managing the API key](#managing-the-api-key)
 * [Known limitations and future work](#known-limitations-and-future-work)
 * [Privacy and clinical safety](#privacy-and-clinical-safety)
 * [Built with AI](#built-with-ai)
