@@ -24,6 +24,7 @@ Most medication apps work like alarm clocks: they tell you *when* to take someth
 
 Developed for the **IKU Womxn In STEM Hackathon 2026**.
 
+---
 
 ## Table of contents
 
@@ -37,6 +38,7 @@ Developed for the **IKU Womxn In STEM Hackathon 2026**.
 * [Built with AI](#built-with-ai)
 * [Team](#team)
 
+---
 
 ## Features
 
