@@ -20,7 +20,7 @@ Most medication apps work like alarm clocks: they tell you *when* to take someth
 
 
 
-> \*Educational demo, not medical advice.\* Pill Patrol's interval estimates, interaction matching and AI-generated answers must not be used to start, change, delay or prescribe real doses. Always consult a pharmacist or doctor.
+> ***Educational demo, not medical advice.*** Pill Patrol's interval estimates, interaction matching and AI-generated answers must not be used to start, change, delay or prescribe real doses. Always consult a pharmacist or doctor.
 
 
 
