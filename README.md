@@ -14,7 +14,7 @@ Most medication apps work like alarm clocks: they tell you *when* to take someth
 
 
 
-**Winner of the MLH Best Domain Name from GoDaddy Registry prize** at the IKU Womxn In STEM Hackathon 2026
+**Winner of the MLH Best Domain Name from GoDaddy Registry prize**
 
 
 
