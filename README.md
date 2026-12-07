@@ -80,6 +80,10 @@ Pill Patrol is a standalone front end (`public/index.html`) with the medication 
 
 > Files 3 to 14 are not included, so **some drugs are missing** from search.
 
+## Managing the API key
+
+**Limit impact:** Netlify rate-limits the function to 8 requests per 60 seconds per IP + domain, but this is not strong authentication and not a spending cap. Restrict the key to Gemini, set Google quotas and budget alerts (alerts are not hard limits), monitor usage, and consider CAPTCHA, user authentication or a server-wide quota before a high-traffic public launch.
+
 ## Known limitations and future work
 
 * Incomplete drug coverage: because of storage space and time during the hackathon, only files 1 and 2 of the 14 openFDA label files were processed, so some medications are missing from search and interaction detection. Including the remaining files is planned for future updates.
