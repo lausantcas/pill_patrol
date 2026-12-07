@@ -78,7 +78,7 @@ Pill Patrol is a standalone front end (`public/index.html`) with the medication 
 * Sample dataset: 17 sample medications, each with a typical dosing interval, food and alcohol guidance, and known interaction pairs. Generated with AI assistance (see [Built with AI](#built-with-ai)).
 * FDA data: files 1 and 2 (of 14) of the [openFDA drug label data](https://open.fda.gov/data/downloads/). From each label we kept only what the app uses: generic and brand names, active substances, dosage text and interaction text. This data is embedded in `public/index.html`.
 
-> Files 3 to 14 are not included, so \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\*\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\*some drugs are missing\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\*\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\* from search.
+> Files 3 to 14 are not included, so **some drugs are missing** from search.
 
 ## Known limitations and future work
 
